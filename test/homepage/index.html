@@ -17,7 +17,9 @@ header{text-align:center;--em:clamp(24px,4.6vw,44px);padding-bottom:calc(var(--e
 .flow{font-size:var(--em);line-height:2.1;margin:0}
 .name{line-height:1.8}
 nav.flow{line-height:1.6}
-nav a{color:inherit;text-decoration:none;border-radius:4px}
+nav a{color:inherit;text-decoration:none;border-radius:4px;transition:color .7s ease-out}
+nav a.hit{color:#0000ee}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
 nav a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 nav a+a{margin-left:.9em}
 .body .u{margin:0 .275em}
@@ -57,8 +59,18 @@ function word(u){
 document.getElementById('name').appendChild(word(D.name));
 const nav=document.getElementById('nav');
 ['About','Projects','Contact'].forEach((t,i)=>{
-  const a=document.createElement('a');a.href='#'+t.toLowerCase();a.setAttribute('aria-label',t);
+  const a=document.createElement('a');a.href=t==='Projects'?'https://pauldouglasabbott.com/projects.html':'#'+t.toLowerCase();a.setAttribute('aria-label',t);
   a.appendChild(word(D.nav[i]));nav.appendChild(a);nav.appendChild(document.createTextNode(' '));
+});
+// clicked links fade up to plain-HTML link blue; a page link waits for the fade before leaving
+nav.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  a.classList.add('hit');
+  if(a.hash&&a.pathname===location.pathname)return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  const go=()=>{location.href=a.href};
+  matchMedia('(prefers-reduced-motion: reduce)').matches?go():setTimeout(go,600);
 });
 const body=document.getElementById('body');
 for(const u of D.body){body.appendChild(word(u));body.appendChild(document.createTextNode(' '))}
