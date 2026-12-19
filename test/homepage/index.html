@@ -59,7 +59,7 @@ function word(u){
 document.getElementById('name').appendChild(word(D.name));
 const nav=document.getElementById('nav');
 ['About','Projects','Contact'].forEach((t,i)=>{
-  const a=document.createElement('a');a.href=t==='Projects'?'https://pauldouglasabbott.com/projects.html':'#'+t.toLowerCase();a.setAttribute('aria-label',t);
+  const a=document.createElement('a');a.href={Projects:'https://pauldouglasabbott.com/projects.html',About:'https://pauldouglasabbott.com/test/homepage/about.html'}[t]||'#'+t.toLowerCase();a.setAttribute('aria-label',t);
   a.appendChild(word(D.nav[i]));nav.appendChild(a);nav.appendChild(document.createTextNode(' '));
 });
 // clicked links fade up to plain-HTML link blue; a page link waits for the fade before leaving
