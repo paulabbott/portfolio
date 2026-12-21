@@ -10,14 +10,16 @@
 <script src="header.js"></script>
 <main style="margin:0 48px 48px;">
 <form id="f">
-<p><textarea id="message" name="message" rows="8" cols="40" required aria-label="Message"></textarea></p>
+<p><label>Name<br><input type="text" name="name" size="40" autocomplete="name" required></label></p>
+<p><label>Email<br><input type="email" name="email" size="40" autocomplete="email" required></label></p>
+<p><label>Message<br><textarea id="message" name="message" rows="8" cols="40" required></textarea></label></p>
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 <p><button type="submit">Send</button></p>
 <p id="status" role="status"></p>
 </form>
 <script>
 {
-// Paste your Formspree form address here, e.g. 'https://formspree.io/f/abcdwxyz'
-const ENDPOINT='';
+const ENDPOINT='https://formspree.io/f/mzegjaoj';
 const f=document.getElementById('f'),status=document.getElementById('status'),btn=f.querySelector('button');
 f.addEventListener('submit',async e=>{
   e.preventDefault();
