@@ -4,15 +4,16 @@
 <meta charset="utf-8"><title>Contact</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body style="margin:0; font-family:sans-serif;">
 <header id="hd"></header>
 <script src="header.js"></script>
-<main style="margin:0 48px 48px;">
-<form id="f" style="width:fit-content; max-width:100%; margin:0 auto;">
+<main>
+<form id="f">
 <p><label>Name<br><input type="text" name="name" size="40" autocomplete="name" required></label></p>
 <p><label>Email<br><input type="email" name="email" size="40" autocomplete="email" required></label></p>
-<p><label>Message<br><textarea id="message" name="message" rows="8" cols="40" required style="max-width:100%; box-sizing:border-box;"></textarea></label></p>
+<p><label>Message<br><textarea id="message" name="message" rows="8" cols="40" required></textarea></label></p>
 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 <p><button type="submit">Send</button></p>
 <p id="status" role="status"></p>

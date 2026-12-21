@@ -1,0 +1,19 @@
+/* Shared layout for pauldouglasabbott.com pages.
+   Link it in a page's <head>: <link rel="stylesheet" href="/site.css">
+   Content goes in <main>: it sits in a centred column, and each block
+   in it (a form, a heading, a short paragraph) is centred in that column.
+   Text inside a block stays left-aligned so longer writing reads easily. */
+main{
+  box-sizing:border-box;
+  max-width:44rem;
+  margin:0 auto;
+  padding:0 24px 48px;
+}
+main > *{
+  width:fit-content;
+  max-width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}
+main img,main video,main iframe{max-width:100%;height:auto}
+main input,main textarea,main select{max-width:100%;box-sizing:border-box}
