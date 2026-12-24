@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><title>Contact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XKH0ESY8YM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XKH0ESY8YM');
+</script>
+</head>
+<body style="margin:0; font-family:sans-serif;">
+<header id="hd"></header>
+<script src="header.js"></script>
+<main>
+<form id="f">
+<p><label>Name<br><input type="text" name="name" size="40" autocomplete="name" required></label></p>
+<p><label>Email<br><input type="email" name="email" size="40" autocomplete="email" required></label></p>
+<p><label>Message<br><textarea id="message" name="message" rows="8" cols="40" required></textarea></label></p>
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<p><button type="submit">Send</button></p>
+<p id="status" role="status"></p>
+</form>
+<script>
+{
+const ENDPOINT='https://formspree.io/f/mzegjaoj';
+const f=document.getElementById('f'),status=document.getElementById('status'),btn=f.querySelector('button');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!ENDPOINT){status.textContent='This form isn\u2019t connected yet.';return}
+  btn.disabled=true;status.textContent='Sending\u2026';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();status.textContent='Sent. Thank you.';
+  }catch(err){status.textContent='Sorry, that didn\u2019t send. Please try again.'}
+  btn.disabled=false;
+});
+}
+</script>
+</main>
+</body>
+</html>
